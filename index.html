@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Топ 500 фильмов</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #111;
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+      text-align: center;
+      background: #222;
+      font-size: 24px;
+    }
+    .container {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 15px;
+    }
+    .card {
+      background: #1e1e1e;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+    .title {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    .info {
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+    .rating {
+      color: gold;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>Топ фильмов всех времён</header>
+  <div class="container" id="movies"></div>
+
+  <script>
+    const movies = [
+      {
+        title: "Побег из Шоушенка",
+        year: 1994,
+        country: "США",
+        genre: "Драма",
+        rating: 9.3,
+        description: "Банкир попадает в тюрьму. Он сохраняет контроль над собой и планирует побег."
+      },
+      {
+        title: "Крёстный отец",
+        year: 1972,
+        country: "США",
+        genre: "Криминал",
+        rating: 9.2,
+        description: "Семья мафии. Власть переходит от отца к сыну."
+      },
+      {
+        title: "Тёмный рыцарь",
+        year: 2008,
+        country: "США",
+        genre: "Боевик",
+        rating: 9.0,
+        description: "Бэтмен против Джокера. Город под угрозой."
+      }
+    ];
+
+    const container = document.getElementById('movies');
+
+    movies.forEach((movie, index) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      card.innerHTML = `
+        <div class="title">${index + 1}. ${movie.title}</div>
+        <div class="rating">⭐ ${movie.rating}</div>
+        <div class="info">Год: ${movie.year}</div>
+        <div class="info">Страна: ${movie.country}</div>
+        <div class="info">Жанр: ${movie.genre}</div>
+        <div class="info">${movie.description}</div>
+      `;
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>
